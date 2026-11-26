@@ -1,3 +1,6 @@
+// Company brochure generator: scrapes a website and writes a markdown brochure.
+//   npm run brochure
+import './env.js'; // must be first: loads .env before other modules read process.env
 import OpenAI from 'openai';
 import { fetchWebsiteContents, fetchWebsiteLinks } from './website-scraper.js';
 
@@ -120,3 +123,12 @@ export async function createBrochureWithStream(
 
   await stream.finalContent();
 }
+
+async function main() {
+  await createBrochureWithStream('HuggingFace', 'https://huggingface.co');
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

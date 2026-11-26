@@ -1,3 +1,6 @@
+// First OpenAI calls: a hello message and a simple math question.
+//   npm run call
+import './env.js'; // must be first: loads .env before other modules read process.env
 import OpenAI from 'openai';
 import type { ChatCompletionMessageParam } from 'openai/resources/chat/completions';
 
@@ -32,3 +35,13 @@ export async function simpleMath() {
   });
   console.log(response.choices[0].message.content);
 }
+
+async function main() {
+  await sayHello();
+  await simpleMath();
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

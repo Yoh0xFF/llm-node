@@ -2,8 +2,14 @@
 
 OpenAI API examples in Node.js and TypeScript, worked through alongside an LLM engineering course.
 
-- **FlightAI airline assistant**: a support chatbot that calls tools, with a terminal chat and a web UI (below).
-- **Company brochure generator**: scrapes a company's website and writes a short brochure (`npm run run`).
+Each example runs on its own with its own script:
+
+| Script                | File                                                     | What it does                                                           |
+| --------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `npm run call`        | [`src/openai-call.ts`](src/openai-call.ts)               | First API calls: a hello message and a simple math question.           |
+| `npm run brochure`    | [`src/openai-brochure.ts`](src/openai-brochure.ts)       | Scrapes huggingface.co and streams a short company brochure.           |
+| `npm run airline:cli` | [`src/openai-airline-cli.ts`](src/openai-airline-cli.ts) | FlightAI airline assistant in the terminal (below).                    |
+| `npm run airline:web` | [`src/openai-airline-web.ts`](src/openai-airline-web.ts) | FlightAI airline assistant as a web app with voice and images (below). |
 
 ## FlightAI airline assistant
 
